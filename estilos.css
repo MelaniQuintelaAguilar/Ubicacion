@@ -1,0 +1,73 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+#mapa {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+}
+#panel {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%); /* Centrado geométrico perfecto */
+    background-color: rgba(216, 209, 228, 0.85); /* Negro azulado semitransparente */
+    color: #917DAFCC;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    box-shadow: 0px 8px 16px rgba(157, 146, 146, 0.8);
+    z-index: 10; /* Eje Z superior al mapa */
+    border: 1px solid rgba(102, 77, 145, 0.85);;
+}
+
+#panel h3 {
+    margin: 0 0 10px 0;
+    color: #77619aec; /* Un color cyan tecnológico */
+    font-size: 20px;
+}
+
+#datos-texto {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+}
+.marcador-pastel {
+    /* 1. Dimensiones y forma */
+    width: 24px;
+    height: 24px;
+    border-radius: 50%; /* Esto lo hace circular */
+
+    /* 2. Colores pasteles morados */
+    /* Fondo: Un tono lavanda suave */
+    background-color: #DCD0FF;
+    /* Borde: Un blanco para que resalte del mapa */
+    border: 3px solid #FFFFFF;
+
+    /* 3. Efectos de profundidad y brillo */
+    /* Sombra exterior para darle un efecto de "brillo" morado */
+    box-shadow: 0 0 15px rgba(180, 130, 255, 0.7);
+
+    /* 4. Asegurar que el centro del círculo sea el punto exacto */
+    cursor: pointer;
+    /* Mapbox se encarga de centrarlo, no necesitamos márgenes negativos aquí */
+}
+
+/* Opcional: Un pequeño efecto de pulso animado */
+.marcador-pastel::after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: rgba(180, 130, 255, 0.4);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    animation: pulso 2s infinite;
+}
