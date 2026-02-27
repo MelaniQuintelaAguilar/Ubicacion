@@ -49,7 +49,7 @@ onSnapshot(doc(db, "Rastreo", "Mi_Celular"), (documento) => {
         // B. Lógica Geométrica: Actualizamos el plano cartesiano
         const vectorPosicion = [lng, lat];
         marcador.setLngLat(vectorPosicion);
-        mapa.flyTo({ center: vectorPosicion, speed: 1.5 });
+        //mapa.flyTo({ center: vectorPosicion, speed: 1.5 });
 
         // C. Lógica de Presentación (¡Aquí va tu código!)
         // Ahora sí podemos usar 'datos.hora' porque estamos dentro del Scope correcto
@@ -69,4 +69,5 @@ onSnapshot(doc(db, "Rastreo", "Mi_Celular"), (documento) => {
 
         console.log("Vector procesado a las " + horaLegible + ":", vectorPosicion);
     }
+
 });
